@@ -1,0 +1,26 @@
+{
+  "name": "chatapp",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "startall": "concurrently \"npm run client\" \"npm run server\"",
+    "server": "cd Server && npm run start",
+    "client": "cd Frontend && npm run dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/ramudukurvagroup/chatapplication.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/ramudukurvagroup/chatapplication/issues"
+  },
+  "homepage": "https://gitlab.com/ramudukurvagroup/chatapplication#readme",
+  "description": "",
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
