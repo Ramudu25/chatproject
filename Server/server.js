@@ -5,18 +5,20 @@ const mysql = require("mysql2");
 const app = express();
 app.use(cors());
 app.use(express.json());
+require("dotenv").config();
 
 const server = http.createServer(app);
 const { Server } = require("socket.io");
+const PORT = process.env.PORT;
 const io = new Server(server, {
-  // cors: {
-  //   origin: "http://localhost:5173",
-  //   methods: ["GET", "POST"],
-  // },
-   cors: {
-    origin:"*",
+  cors: {
+    origin: "http://localhost:5173",
     methods: ["GET", "POST"],
   },
+  //  cors: {
+  //   origin:"*",
+  //   methods: ["GET", "POST"],
+  // },
 });
 
 // MySQL connection
@@ -221,6 +223,6 @@ io.on("connection", (socket) => {
 });
 
 // ---------------- START SERVER ----------------
-server.listen(1811, "0.0.0.0", () => {
+server.listen(PORT, () => {
   console.log("🚀 The App is listening at http://localhost:1811");
 });
