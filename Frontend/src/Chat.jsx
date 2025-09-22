@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:1811");
+const socket = io(" https://chatproject-1-d0wa.onrender.com");
 
 const Chat = () => {
     const [chats, setChats] = useState({});
@@ -17,7 +17,7 @@ const Chat = () => {
     useEffect(() => {
         const fetchUsers = async () => {
             try {
-                const res = await axios.get("http://localhost:1811/users");
+                const res = await axios.get(" https://chatproject-1-d0wa.onrender.com/users");
                 const resData = res.data.Data || res.data; // ✅ safer access
                 setUsers(resData);
             } catch (err) {
@@ -30,7 +30,7 @@ const Chat = () => {
     useEffect(() => {
         const fetchGroups = async () => {
             try {
-                const res = await axios.get("http://localhost:1811/groups");
+                const res = await axios.get(" https://chatproject-1-d0wa.onrender.com/groups");
                 setGroups(res.data);
             } catch (err) {
                 console.error("Error fetching groups:", err);
@@ -74,7 +74,7 @@ const Chat = () => {
         setReceiverId(null);
 
         try {
-            const res = await axios.get(`http://localhost:1811/group-messages/${groupId}`);
+            const res = await axios.get(` https://chatproject-1-d0wa.onrender.com/group-messages/${groupId}`);
             setChats((prev) => ({ ...prev, ["group:" + groupId]: res.data }));
         } catch (err) {
             console.error("Error fetching group messages:", err);
@@ -130,7 +130,7 @@ const Chat = () => {
 
         try {
             const res = await axios.get(
-                `http://localhost:1811/messages/${userId}/${id}`
+                ` https://chatproject-1-d0wa.onrender.com/messages/${userId}/${id}`
             );
             setChats((prev) => ({ ...prev, [id]: res.data }));
         } catch (err) {
